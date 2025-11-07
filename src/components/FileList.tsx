@@ -5,13 +5,7 @@ import { useState } from 'react';
 import Modal from './Modal';
 import type { UploadedFile } from '../types/content.types';
 import Button, { type ButtonVariant } from './Button';
-import {
-  DocumentIcon,
-  FolderIcon,
-  CalendarIcon,
-  ClockIcon,
-  BadgeIcon,
-} from '../assets/icons';
+import { DocumentIcon, FolderIcon, CalendarIcon, ClockIcon, BadgeIcon } from '../assets/icons';
 
 type ConfirmStateProps = {
   open: boolean;
@@ -36,7 +30,7 @@ const FileList = () => {
       title: 'Delete file',
       message: `Are you sure you want to delete "${file.name}"? This action cannot be undone.`,
       confirmVariant: 'outlined-danger',
-      confirmLabel: 'Delete',
+      confirmLabel: 'Delete'
     });
   };
 
@@ -47,7 +41,7 @@ const FileList = () => {
       title: 'Clear all files',
       message: 'Are you sure you want to delete all files? This action cannot be undone.',
       confirmVariant: 'primary',
-      confirmLabel: 'Clear All',
+      confirmLabel: 'Clear All'
     });
   };
 
@@ -66,7 +60,7 @@ const FileList = () => {
     const k = 1024;
     const sizes = ['Bytes', 'KB', 'MB'];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+    return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
   };
 
   const formatDate = (dateString: string): string => {
@@ -129,8 +123,16 @@ const FileList = () => {
               </div>
 
               <div className="flex gap-2">
-                <Button label="Download" onClick={() => handleDownload(file)} variant="outlined-primary" />
-                <Button label="Delete" onClick={() => openDeleteConfirm(file)} variant="outlined-danger" />
+                <Button
+                  label="Download"
+                  onClick={() => handleDownload(file)}
+                  variant="outlined-primary"
+                />
+                <Button
+                  label="Delete"
+                  onClick={() => openDeleteConfirm(file)}
+                  variant="outlined-danger"
+                />
               </div>
             </div>
 
@@ -139,26 +141,26 @@ const FileList = () => {
               <Chip
                 icon={<FolderIcon className="w-5 h-5" />}
                 value={formatFileSize(file.size)}
-                variant="default"
+                variant="primary"
               />
 
               <Chip
                 icon={<CalendarIcon className="w-5 h-5" />}
                 value={formatDate(file.uploadedAt)}
-                variant="primary"
+                variant="default"
               />
 
               <Chip
                 icon={<ClockIcon className="w-5 h-5" />}
                 value={formatTime(file.uploadedAt)}
-                variant="secondary"
+                variant="default"
               />
 
               {file.type && (
                 <Chip
                   icon={<BadgeIcon className="w-5 h-5" />}
                   value={file.type.split('/')[1]?.toUpperCase() || 'Unknown'}
-                  variant="default"
+                  variant="primary"
                 />
               )}
             </div>

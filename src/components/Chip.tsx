@@ -6,15 +6,11 @@ interface ChipProps {
   variant?: 'default' | 'primary' | 'secondary';
 }
 
-const Chip: React.FC<ChipProps> = ({
-  icon,
-  value,
-  variant = 'default'
-}) => {
+const Chip: React.FC<ChipProps> = ({ icon, value, variant = 'default' }) => {
   const variantClasses = {
     default: 'bg-gray-100 text-gray-700 border-gray-200',
     primary: 'bg-blue-50 text-blue-700 border-blue-200',
-    secondary: 'bg-purple-50 text-purple-700 border-purple-200',
+    secondary: 'bg-purple-50 text-purple-700 border-purple-200'
   };
 
   return (

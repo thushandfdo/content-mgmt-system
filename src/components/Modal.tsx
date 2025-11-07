@@ -20,7 +20,7 @@ const Modal: React.FC<Props> = ({
   cancelLabel = 'Cancel',
   onConfirm,
   onCancel,
-  confirmVariant = 'outlined-danger',
+  confirmVariant = 'outlined-danger'
 }) => {
   if (!isOpen) return null;
 

@@ -11,15 +11,23 @@ type Props = {
   disabled?: boolean;
 };
 
-const base = 'px-4 py-2 rounded-lg transition text-sm font-medium inline-flex items-center justify-center';
+const base =
+  'px-4 py-2 rounded-lg transition text-sm font-medium inline-flex items-center justify-center';
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary: 'bg-red-500 text-white hover:bg-red-600',
   'outlined-primary': 'bg-transparent border border-blue-500 text-blue-500 hover:bg-blue-50',
-  'outlined-danger': 'bg-transparent border border-red-500 text-red-500 hover:bg-red-50',
+  'outlined-danger': 'bg-transparent border border-red-500 text-red-500 hover:bg-red-50'
 };
 
-const Button: React.FC<Props> = ({ label, onClick, variant = 'outlined-primary', type = 'button', className = '', disabled = false }) => {
+const Button: React.FC<Props> = ({
+  label,
+  onClick,
+  variant = 'outlined-primary',
+  type = 'button',
+  className = '',
+  disabled = false
+}) => {
   const classes = `${base} ${variantClasses[variant]} ${className}`.trim();
 
   return (

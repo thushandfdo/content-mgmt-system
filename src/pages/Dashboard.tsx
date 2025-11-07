@@ -8,7 +8,7 @@ const Dashboard = () => {
         <h1 className="text-3xl font-bold mb-8 text-gray-800">File Management System</h1>
 
         <div className="bg-white rounded-lg shadow p-6 mb-6">
-          <FileUpload />
+          <FileUpload maxFileSize={10} />
         </div>
 
         <div className="bg-white rounded-lg shadow p-6">
