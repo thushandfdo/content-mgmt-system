@@ -3,8 +3,8 @@ import FileList from '../components/FileList';
 
 const Dashboard = () => {
   return (
-    <div className="min-h-screen bg-gray-50 max-w-10/12 mx-auto">
-      <div className="max-w-4xl mx-auto p-6">
+    <div className="flex bg-gray-200 p-3 min-h-screen">
+      <div className="flex flex-col w-8/12 mx-auto p-6 bg-gray-50 rounded-lg">
         <h1 className="text-3xl font-bold mb-8 text-gray-800">File Management System</h1>
 
         <div className="bg-white rounded-lg shadow p-6 mb-6">
