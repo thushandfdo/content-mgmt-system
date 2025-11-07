@@ -175,7 +175,6 @@ const FileList = () => {
         cancelLabel="Cancel"
         onConfirm={handleConfirm}
         onCancel={() => setConfirmState({ open: false })}
-        confirmVariant={confirmState.confirmVariant}
       />
     </div>
   );

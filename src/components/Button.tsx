@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type ButtonVariant = 'primary' | 'outlined-primary' | 'outlined-danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'outlined-primary' | 'outlined-danger';
 
 type Props = {
   label: string;
@@ -16,6 +16,7 @@ const base =
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary: 'bg-red-500 text-white hover:bg-red-600',
+  secondary: 'bg-gray-600 text-white hover:bg-gray-700',
   'outlined-primary': 'bg-transparent border border-blue-500 text-blue-500 hover:bg-blue-50',
   'outlined-danger': 'bg-transparent border border-red-500 text-red-500 hover:bg-red-50'
 };
